@@ -5,7 +5,6 @@ header('Cache-Control: no-cache, no-store, must-revalidate');
 header('Pragma: no-cache');
 header('Expires: 0');
 
-$cities = __('cities', []);
 $founderSummary = __('founder_summary', []);
 $founderStats = __('founder_stats', []);
 $founderSkills = __('founder_skills', []);
@@ -86,14 +85,12 @@ $offerIcons = [
           <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-[0.2em]">
             <span class="text-gray-400"><?= e((string) __('eyebrow')) ?></span>
             <span class="h-px w-10 bg-gradient-to-r from-teal-400/80 to-transparent" aria-hidden="true"></span>
-            <span class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-white/90">
-              <svg class="h-3.5 w-3.5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
-              <?php foreach ($cities as $i => $city): ?>
-                <?php if ($i > 0): ?>
-                  <span class="h-1 w-1 rounded-full bg-teal-400/70" aria-hidden="true"></span>
-                <?php endif; ?>
-                <span><?= e((string) $city) ?></span>
-              <?php endforeach; ?>
+            <span class="inline-flex items-center gap-x-2 text-white/90">
+              <svg class="h-3.5 w-3.5 text-teal-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6.75 16.2 7.8a2.25 2.25 0 0 1-1.65 1.65L13.5 9.75l1.05.3a2.25 2.25 0 0 1 1.65 1.65l.3 1.05.3-1.05a2.25 2.25 0 0 1 1.65-1.65l1.05-.3-1.05-.3a2.25 2.25 0 0 1-1.65-1.65L16.5 6.75Z"/>
+              </svg>
+              <span><?= e((string) __('hero_badge')) ?></span>
             </span>
           </div>
           <h1 class="mt-6 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"><?= e((string) __('title')) ?></h1>
@@ -300,73 +297,46 @@ $offerIcons = [
     </section>
 
     <footer class="border-t border-white/10 bg-black text-gray-400">
-      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <div>
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+          <div class="max-w-sm">
             <p class="text-sm tracking-[0.2em]">
               <span class="font-extrabold text-white">JADI</span>
               <span class="font-light text-teal-300"> DIGITAL</span>
             </p>
-            <p class="mt-4 max-w-xs text-sm leading-relaxed"><?= e((string) ($footer['tagline'] ?? '')) ?></p>
+            <p class="mt-3 text-sm leading-relaxed text-gray-400"><?= e((string) ($footer['tagline'] ?? '')) ?></p>
+            <a
+              href="<?= e((string) ($footer['social_linkedin_url'] ?? '#')) ?>"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold tracking-wide text-gray-200 transition hover:border-teal-300/40 hover:bg-white/10 hover:text-white"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              <?= e((string) ($footer['social_linkedin'] ?? '')) ?>
+            </a>
           </div>
 
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white"><?= e((string) ($footer['nav_title'] ?? '')) ?></p>
-            <ul class="mt-4 space-y-2.5 text-sm">
-              <li><a href="#jadi-offers" class="transition hover:text-white"><?= e((string) ($footer['nav_offers'] ?? '')) ?></a></li>
-              <li><a href="#jadi-founder" class="transition hover:text-white"><?= e((string) ($footer['nav_founder'] ?? '')) ?></a></li>
-              <li><a href="#jadi-contact" class="transition hover:text-white"><?= e((string) ($footer['nav_contact'] ?? '')) ?></a></li>
-            </ul>
-          </div>
-
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white"><?= e((string) ($footer['contact_title'] ?? '')) ?></p>
-            <ul class="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a href="mailto:<?= e((string) ($footer['email'] ?? '')) ?>" class="transition hover:text-white">
-                  <?= e((string) ($footer['email'] ?? '')) ?>
-                </a>
-              </li>
-              <li><?= e((string) ($footer['phone'] ?? '')) ?></li>
-              <li><?= e((string) ($footer['address'] ?? '')) ?></li>
-            </ul>
-          </div>
-
-          <div class="space-y-8">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white"><?= e((string) ($footer['social_title'] ?? '')) ?></p>
-              <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                <li>
-                  <a href="<?= e((string) ($footer['social_linkedin_url'] ?? '#')) ?>" class="transition hover:text-white"<?= ($footer['social_linkedin_url'] ?? '#') !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
-                    <?= e((string) ($footer['social_linkedin'] ?? '')) ?>
-                  </a>
-                </li>
-                <li>
-                  <a href="<?= e((string) ($footer['social_x_url'] ?? '#')) ?>" class="transition hover:text-white"<?= ($footer['social_x_url'] ?? '#') !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
-                    <?= e((string) ($footer['social_x'] ?? '')) ?>
-                  </a>
-                </li>
-                <li>
-                  <a href="<?= e((string) ($footer['social_github_url'] ?? '#')) ?>" class="transition hover:text-white"<?= ($footer['social_github_url'] ?? '#') !== '#' ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
-                    <?= e((string) ($footer['social_github'] ?? '')) ?>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-white"><?= e((string) ($footer['legal_title'] ?? '')) ?></p>
-              <ul class="mt-4 space-y-2.5 text-sm">
-                <li><a href="<?= e((string) ($footer['legal_mentions_url'] ?? '#')) ?>" class="transition hover:text-white"><?= e((string) ($footer['legal_mentions'] ?? '')) ?></a></li>
-                <li><a href="<?= e((string) ($footer['legal_privacy_url'] ?? '#')) ?>" class="transition hover:text-white"><?= e((string) ($footer['legal_privacy'] ?? '')) ?></a></li>
-                <li><a href="<?= e((string) ($footer['legal_terms_url'] ?? '#')) ?>" class="transition hover:text-white"><?= e((string) ($footer['legal_terms'] ?? '')) ?></a></li>
-              </ul>
+          <div class="grid gap-4 text-sm sm:grid-cols-3 sm:gap-8 lg:min-w-[28rem]">
+            <a href="mailto:<?= e((string) ($footer['email'] ?? '')) ?>" class="group block rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 transition hover:border-white/15 hover:bg-white/[0.06]">
+              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gray-500">Email</p>
+              <p class="mt-1.5 break-all text-gray-200 transition group-hover:text-white"><?= e((string) ($footer['email'] ?? '')) ?></p>
+            </a>
+            <a href="tel:+33756927200" class="group block rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 transition hover:border-white/15 hover:bg-white/[0.06]">
+              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gray-500">Tel</p>
+              <p class="mt-1.5 text-gray-200 transition group-hover:text-white"><?= e((string) ($footer['phone'] ?? '')) ?></p>
+            </a>
+            <div class="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3">
+              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gray-500">Base</p>
+              <p class="mt-1.5 text-gray-200"><?= e((string) ($footer['address'] ?? '')) ?></p>
             </div>
           </div>
         </div>
 
-        <div class="mt-12 border-t border-white/10 pt-6 text-xs text-gray-500">
-          <?= e((string) ($footer['copyright'] ?? '')) ?>
+        <div class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+          <p><?= e((string) ($footer['copyright'] ?? '')) ?></p>
+          <p class="tracking-[0.14em] text-gray-600">jadi-digital.com</p>
         </div>
       </div>
     </footer>
