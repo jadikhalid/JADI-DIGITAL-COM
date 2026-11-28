@@ -87,9 +87,9 @@ $translations = [
                 ],
             ],
             [
-                'title' => 'Offshore Tech Maroc',
-                'subtitle' => 'Votre filiale IT de A à Z',
-                'desc' => 'Accompagnement des entreprises IT, et non IT, qui veulent créer une filiale, une représentation ou un centre de production au Maroc.',
+                'title' => 'Conseil & Implantation Maroc',
+                'subtitle' => 'Votre antenne au Maroc, de A à Z',
+                'desc' => 'Conseil stratégique et accompagnement opérationnel de bout en bout pour ouvrir votre filiale, bureau de représentation ou centre de production.',
                 'services' => [
                     'Études de faisabilité',
                     'Business plan',
@@ -203,9 +203,9 @@ $translations = [
                 ],
             ],
             [
-                'title' => 'Offshore Tech Morocco',
-                'subtitle' => 'Your IT subsidiary from A to Z',
-                'desc' => 'Support for IT and non-IT companies that want to create a subsidiary, a representation office or a production centre in Morocco.',
+                'title' => 'Consulting & Morocco setup',
+                'subtitle' => 'Your Morocco base, from A to Z',
+                'desc' => 'Strategic advisory and end-to-end operational support to open your subsidiary, representation office or production centre.',
                 'services' => [
                     'Feasibility studies',
                     'Business plan',
