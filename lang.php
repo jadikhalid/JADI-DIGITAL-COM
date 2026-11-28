@@ -23,6 +23,7 @@ if (isset($_GET['lang']) && in_array($_GET['lang'], $allowedLangs, true)) {
     exit;
 }
 
+// En l’absence de cookie uniquement → français par défaut
 $lang = (
     isset($_COOKIE['jadi_lang']) && in_array($_COOKIE['jadi_lang'], $allowedLangs, true)
 ) ? $_COOKIE['jadi_lang'] : 'fr';
@@ -74,9 +75,9 @@ $translations = [
                 ],
             ],
             [
-                'title' => 'Agence digitale',
+                'title' => 'Agence digitale & systèmes d\'IA métier',
                 'subtitle' => 'AI-native',
-                'desc' => 'Conception et livraison de produits digitaux 360° : web, mobile, desktop et systèmes d\'IA.',
+                'desc' => 'Nous concevons et déployons des applications web, mobiles, logiciels de bureau et agents IA sur mesure pour automatiser vos processus, fiabiliser vos données et assister vos équipes.',
                 'services' => [
                     'Agents IA',
                     'Pipelines RAG',
@@ -192,9 +193,9 @@ $translations = [
                 ],
             ],
             [
-                'title' => 'Digital agency',
+                'title' => 'Digital agency & business AI systems',
                 'subtitle' => 'AI-native',
-                'desc' => 'Design and delivery of 360° digital products: web, mobile, desktop and AI systems.',
+                'desc' => 'We design and deploy custom web apps, mobile apps, desktop software and AI agents to automate your processes, strengthen your data reliability and support your teams.',
                 'services' => [
                     'AI agents',
                     'RAG pipelines',
