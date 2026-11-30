@@ -298,13 +298,13 @@ $offerIcons = [
 
     <footer class="border-t border-white/10 bg-black text-gray-400">
       <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-        <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-          <div class="max-w-sm">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,2fr)] lg:items-start lg:gap-14">
+          <div>
             <p class="text-sm tracking-[0.2em]">
               <span class="font-extrabold text-white">JADI</span>
               <span class="font-light text-teal-300"> DIGITAL</span>
             </p>
-            <p class="mt-3 text-sm leading-relaxed text-gray-400"><?= e((string) ($footer['tagline'] ?? '')) ?></p>
+            <p class="mt-3 max-w-xs text-sm leading-relaxed text-gray-400"><?= e((string) ($footer['tagline'] ?? '')) ?></p>
             <a
               href="<?= e((string) ($footer['social_linkedin_url'] ?? '#')) ?>"
               target="_blank"
@@ -318,18 +318,22 @@ $offerIcons = [
             </a>
           </div>
 
-          <div class="grid gap-4 text-sm sm:grid-cols-3 sm:gap-8 lg:min-w-[28rem]">
-            <a href="mailto:<?= e((string) ($footer['email'] ?? '')) ?>" class="group block rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 transition hover:border-white/15 hover:bg-white/[0.06]">
+          <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <a href="mailto:<?= e((string) ($footer['email'] ?? '')) ?>" class="group flex flex-col justify-between rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-4 transition hover:border-white/15 hover:bg-white/[0.06] sm:col-span-2 xl:col-span-1">
               <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gray-500">Email</p>
-              <p class="mt-1.5 break-all text-gray-200 transition group-hover:text-white"><?= e((string) ($footer['email'] ?? '')) ?></p>
+              <p class="mt-3 break-all text-sm text-gray-200 transition group-hover:text-white"><?= e((string) ($footer['email'] ?? '')) ?></p>
             </a>
-            <a href="tel:+33756927200" class="group block rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 transition hover:border-white/15 hover:bg-white/[0.06]">
-              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gray-500">Tel</p>
-              <p class="mt-1.5 text-gray-200 transition group-hover:text-white"><?= e((string) ($footer['phone'] ?? '')) ?></p>
-            </a>
-            <div class="rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3">
-              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gray-500">Base</p>
-              <p class="mt-1.5 text-gray-200"><?= e((string) ($footer['address'] ?? '')) ?></p>
+
+            <div class="rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-4">
+              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-teal-300/80"><?= e((string) ($footer['label_france'] ?? 'France')) ?></p>
+              <a href="tel:+33756927200" class="mt-3 block text-sm text-gray-200 transition hover:text-white"><?= e((string) ($footer['phone_fr'] ?? '')) ?></a>
+              <p class="mt-2 text-sm text-gray-400"><?= e((string) ($footer['address_fr'] ?? '')) ?></p>
+            </div>
+
+            <div class="rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-4">
+              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-amber-300/80"><?= e((string) ($footer['label_maroc'] ?? 'Maroc')) ?></p>
+              <a href="tel:+212622109076" class="mt-3 block text-sm text-gray-200 transition hover:text-white"><?= e((string) ($footer['phone_ma'] ?? '')) ?></a>
+              <p class="mt-2 text-sm text-gray-400"><?= e((string) ($footer['address_ma'] ?? '')) ?></p>
             </div>
           </div>
         </div>
